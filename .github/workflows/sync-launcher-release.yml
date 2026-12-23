@@ -26,10 +26,10 @@ jobs:
           for name in windows windows-ia32 windows-x64; do
             for ext in exe exe.blockmap; do
               file="NewLauncher-$VERSION-$name.$ext"
-              curl -fsSL --retry 3 -o "files/$file" "$SOURCE/$file"
+              curl -fsSL --retry 8 --retry-all-errors --retry-delay 3 --connect-timeout 20 -o "files/$file" "$SOURCE/$file"
             done
           done
-          curl -fsSL --retry 3 -o files/latest.yml "$SOURCE/latest.yml"
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 3 --connect-timeout 20 -o files/latest.yml "$SOURCE/latest.yml"
           grep -qx "version: $VERSION" files/latest.yml
           ls -l files
 
